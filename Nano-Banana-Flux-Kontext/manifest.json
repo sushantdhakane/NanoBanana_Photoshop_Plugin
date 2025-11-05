@@ -1,0 +1,50 @@
+{
+  "id": "nano.banana.flux.kontext",
+  "name": "Nano Banana & Flux Kontext",
+  "version": "1.0.0",
+  "manifestVersion": 5,
+  "host": {
+    "app": "PS",
+    "minVersion": "22.0.0"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "mainPanel",
+      "label": "Nano Banana & Flux Kontext",
+      "panel": {
+        "url": "index.html",
+        "width": 400,
+        "height": 600
+      }
+    }
+  ],
+  "requirements": {
+    "apps": [
+      {
+        "name": "PS",
+        "version": "[22.0,)"
+      }
+    ]
+  },
+  "icons": [
+    {
+      "width": 24,
+      "height": 24,
+      "path": "icons/icon-24.png"
+    },
+    {
+      "width": 48,
+      "height": 48, 
+      "path": "icons/icon-48.png"
+    }
+  ],
+  "permissions": {
+    "network": {
+      "domains": [
+        "https://generativelanguage.googleapis.com",
+        "https://api.kie.ai"
+      ]
+    }
+  }
+}

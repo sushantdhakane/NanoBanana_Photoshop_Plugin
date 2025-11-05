@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="index.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Nano Banana & Flux Kontext</h1>
+        
+        <!-- API Settings Section -->
+        <div class="section">
+            <h3>API Configuration</h3>
+            <div class="form-group">
+                <label>Gemini API Key:</label>
+                <input type="password" id="geminiApiKey" placeholder="AIza...">
+            </div>
+            <div class="form-group">
+                <label>Flux Kontext API Key:</label>
+                <input type="password" id="fluxApiKey" placeholder="From kie.ai">
+            </div>
+            <button id="saveApiKeys" class="btn secondary">Save API Keys</button>
+        </div>
+
+        <!-- Model Selection -->
+        <div class="section">
+            <h3>AI Model</h3>
+            <select id="modelSelect" class="form-control">
+                <option value="gemini">Nano Banana (Gemini 2.5 Flash)</option>
+                <option value="flux-pro">Flux Kontext Pro</option>
+                <option value="flux-max">Flux Kontext Max</option>
+            </select>
+            
+            <div class="api-status">
+                <span id="apiStatus" class="status-badge">Status: Not Configured</span>
+            </div>
+        </div>
+
+        <!-- Prompt Input -->
+        <div class="section">
+            <h3>Prompt</h3>
+            <textarea id="promptInput" class="form-control" placeholder="Describe what you want to generate..." rows="4"></textarea>
+        </div>
+
+        <!-- Options -->
+        <div class="section">
+            <h3>Options</h3>
+            <div class="options-grid">
+                <label class="checkbox">
+                    <input type="checkbox" id="useForegroundColor">
+                    <span>Use foreground color</span>
+                </label>
+                <label class="checkbox">
+                    <input type="checkbox" id="outputToNewDoc">
+                    <span>Output to new document</span>
+                </label>
+                <label class="checkbox">
+                    <input type="checkbox" id="upscale">
+                    <span>Upscale result (2x)</span>
+                </label>
+            </div>
+
+            <!-- Flux-specific options -->
+            <div id="fluxOptions" class="flux-options" style="display: none;">
+                <label class="checkbox">
+                    <input type="checkbox" id="enableTranslation" checked>
+                    <span>Enable Translation</span>
+                </label>
+                <label class="checkbox">
+                    <input type="checkbox" id="promptUpsampling" checked>
+                    <span>Prompt Upsampling</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Generate Button -->
+        <div class="section">
+            <button id="generateBtn" class="btn primary" disabled>Generate Image</button>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div id="progress" class="progress hidden">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <span class="progress-text">Generating...</span>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status" class="status-message"></div>
+    </div>
+</body>
+</html>
